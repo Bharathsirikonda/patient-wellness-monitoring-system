@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: patient-wellness-monitoring-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: oregon
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_BOOTSTRAP_ADMIN_EMAIL
+        value: admin@patientwellness.local
+      - key: APP_BOOTSTRAP_ADMIN_PASSWORD
+        generateValue: true
+      - key: APP_CORS_ALLOWED_ORIGIN
+        value: "*"
