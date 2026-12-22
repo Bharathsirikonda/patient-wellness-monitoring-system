@@ -1,0 +1,1 @@
+package com.patientwellness.report;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;public interface ReportRepository extends JpaRepository<WellnessReport,Long>{List<WellnessReport> findByPatientPatientIdOrderByGeneratedAtDesc(Long patientId);}
